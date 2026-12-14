@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Local AI Test Bench</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  </head>
+  <body>
+    <main class="app-shell">
+      <header>
+        <p class="eyebrow">Local AI Test Bench</p>
+        <h2>Test AI models with and without the internet in Localhost</h2>
+      </header>
+
+      <nav class="tabs" aria-label="Test bench tabs">
+        <button class="tab active" data-tab="offline-chat">1 · Offline models</button>
+        <button class="tab" data-tab="offline-metrics">2 · Offline metrics</button>
+        <button class="tab" data-tab="online-chat">3 · Online models</button>
+        <button class="tab" data-tab="online-metrics">4 · Online metrics</button>
+      </nav>
+
+      <section id="offline-chat" class="tab-panel active">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Offline mode</p>
+            <h2>Test local Ollama models</h2>
+          </div>
+          <button id="offline-refresh" class="secondary">Refresh models</button>
+        </div>
+        <label for="offline-model">Available local model</label>
+        <select id="offline-model">
+          <option value="">Loading models...</option>
+        </select>
+        <div id="offline-chat-log" class="chat-log" aria-live="polite"></div>
+        <form id="offline-form" class="chat-form">
+          <input id="offline-prompt" type="text" placeholder="Ask a local model..." required>
+          <button type="submit">Send offline</button>
+        </form>
+        <p id="offline-status" class="status"></p>
+      </section>
+
+      <section id="offline-metrics" class="tab-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Offline mode</p>
+            <h2>Machine usage dashboard</h2>
+          </div>
+          <span class="live-indicator">Live</span>
+        </div>
+        <div id="offline-metrics-grid" class="metrics-grid"></div>
+      </section>
+
+      <section id="online-chat" class="tab-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Online mode</p>
+            <h2>Test models through NVIDIA API</h2>
+          </div>
+          <button id="online-refresh" class="secondary">Refresh models</button>
+        </div>
+        <label for="online-model">Available online model</label>
+        <select id="online-model">
+          <option value="">Loading models...</option>
+        </select>
+        <div id="online-chat-log" class="chat-log" aria-live="polite"></div>
+        <form id="online-form" class="chat-form">
+          <input id="online-prompt" type="text" placeholder="Ask an online model..." required>
+          <button type="submit">Send online</button>
+        </form>
+        <p id="online-status" class="status"></p>
+      </section>
+
+      <section id="online-metrics" class="tab-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Online mode</p>
+            <h2>Machine usage dashboard</h2>
+          </div>
+          <span class="live-indicator">Live</span>
+        </div>
+        <div id="online-metrics-grid" class="metrics-grid"></div>
+      </section>
+    </main>
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+  </body>
+</html>

@@ -1,0 +1,77 @@
+This is for create an test ChatBot in local machine
+
+Create a project here with list of required files and folders and at end create a README.md file where - all requirement details and how to run will be mentioned.
+It will try to create a simple html webpage and backend code in py scripts - 1 for online mode and 1 for offline mode
+It will have 2+2=4 tabs in UI
+
+Tab-1: Test AI Models available in local machine (Offline Mode)
+Tab-2: My local machine Disk / Memory /CPU usages - I will monitor in this dashboard (Offline Mode)
+
+Tab-3: Test AI Models using Free API keys in the Market (Online Mode)
+Tab-4: My local machine Disk / Memory /CPU usages - I will monitor in this dashboard (Online Mode)
+
+In Tab-1:
+There will be predefined path mentioned in the py scripts where I will keep all free models which I have downloaded from the market.
+Example:
+Ollama server running on my desktop.
+
+shubhadipbera@Shubhadips-MacBook-Pro ~ % ollama list
+NAME                       ID              SIZE      MODIFIED
+qwen2.5-coder:latest       dae161e27b0e    4.7 GB    5 months ago
+qwen2.5-coder:1.5b-base    02e0f2817a89    986 MB    5 months ago
+qwen2.5-coder:7b           dae161e27b0e    4.7 GB    5 months ago
+
+In the UI - based on available models - it will show them in the dropdown list above the chat box. now I will select the model before asking anything on the chat window.
+
+During this time - I will turn off the internet connection in my laptop and check how I am getting response from the selected model offline.
+
+And In Tab-2 : I will monitor the Disk / Memory /CPU etc. usages of my machine for the model when I am using it;
+
+Similarly....
+
+In Tab-3: In the py code for online mode I will use free API keys available in the market to test AI models. The UI will have a dropdown list of available online models fetched from the API.
+I will select a model and interact with it in the chat window while connected to the internet.
+
+In the project when It will run using under environment make sure to install openai sdk:
+python -m pip install openai
+
+In the code for online mode, you will need to import the OpenAI SDK and check if it is installed correctly. You can do this by adding the following lines at the beginning of your script:
+import openai
+
+print("OpenAI Python SDK installed successfully!")
+print("Version:", openai.__version__)
+
+
+example:
+from openai import OpenAI
+
+        client = OpenAI(
+
+            base_url="https://integrate.api.nvidia.com/v1",
+
+            api_key="YOUR_NVIDIA_API_KEY"
+
+        )
+
+        response = client.chat.completions.create(
+
+            model="YOUR_NVIDIA_MODEL_ID",
+
+            messages=[
+
+                {"role": "user", "content": prompt}
+
+            ]
+
+        )
+
+
+Crearte some .config or env file where you will keep the API keys for online mode. For example, you can create a file named `config.env` and add the following line:
+NVIDIA_API_KEY=your_nvidia_api_key
+
+API Key : add your own NVIDIA API key to config.env
+
+And In Tab-4 : I will monitor the Disk / Memory /CPU etc. usages of my machine for the model using via API Keys when I am using it;
+
+
+Now start building the project structure and files as per the requirements mentioned above.
